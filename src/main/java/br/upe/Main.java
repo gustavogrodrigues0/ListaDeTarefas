@@ -1,6 +1,7 @@
 
 package br.upe;
 
+import br.upe.ui.MenuTemas;
 import br.upe.ui.TelaDeListas;
 import com.formdev.flatlaf.FlatLightLaf;
 
@@ -24,6 +25,8 @@ public class Main {
             frame.setDefaultCloseOperation(
                     WindowConstants.EXIT_ON_CLOSE
             );
+
+            frame.setJMenuBar(new MenuTemas());
 
             frame.setSize(850, 550);
             frame.setLocationRelativeTo(null);

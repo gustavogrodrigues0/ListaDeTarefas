@@ -30,9 +30,13 @@ public class TarefaDAO {
         this.caminho = caminho;
     }
 
+    public boolean existe() {
+        return Files.exists(Paths.get(caminho));
+    }
+
     public List<Tarefa> carregarArquivo() {
 
-        if (!Files.exists(Paths.get(caminho))) {
+        if (existe()) {
             return new ArrayList<>();
         }
 

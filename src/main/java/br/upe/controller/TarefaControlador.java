@@ -19,6 +19,11 @@ public class TarefaControlador {
         tarefaTableModel = new TarefaTableModel();
         tarefaTableModel.setTarefas(dao.carregarArquivo());
 
+        // lista nova (arquivo ainda não existe), grava vazio para ela persistir
+        if (!dao.existe()) {
+            salvarTarefas();
+        }
+
         // Único ponto de gravação: qualquer alteração no modelo é salva.
         tarefaTableModel.addTableModelListener(e -> salvarTarefas());
     }

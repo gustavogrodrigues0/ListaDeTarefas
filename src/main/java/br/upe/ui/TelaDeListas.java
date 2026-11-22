@@ -1,12 +1,10 @@
 
 package br.upe.ui;
 
-import br.upe.DAO.TarefaDAO;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -105,6 +103,7 @@ public class TelaDeListas extends JPanel {
     private void criarLista() {
         String digitado = textNomeLista.getText().trim();
 
+        // checa se o nome da lista foi digitado
         String nome;
         if (digitado.isEmpty()) {
             nome = proximoNome();
@@ -115,6 +114,7 @@ public class TelaDeListas extends JPanel {
                 nome = digitado+".json";
             }
 
+            // checa se o nome da lista tem caracteres incompativeis
             if (nome.matches(".*[\\\\/:*?\"<>|].*")) {
                 JOptionPane.showMessageDialog(this, "O nome não pode ter caracteres especiais", "Aviso", JOptionPane.WARNING_MESSAGE);
                 return;
@@ -123,13 +123,6 @@ public class TelaDeListas extends JPanel {
                 JOptionPane.showMessageDialog(this, "Já existe uma lista com esse nome", "Aviso", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-        }
-        //mantem as listas vazias
-        try {
-            new TarefaDAO(nome).salvarEmArquivo(new ArrayList<>());
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
         }
 
         abrirAba(nome);
