@@ -1,10 +1,6 @@
-# <div align="center">Gerenciador de Tarefas</div>
+# Gerenciador de Tarefas
 
-<div align="center">
-
-Aplicação desktop desenvolvida em Java Swing para gerenciamento de múltiplas listas de tarefas, com persistência automática em JSON e personalização de temas visuais.
-
-</div>
+Programa desenvolvido em Java Swing para gerenciamento de múltiplas listas de tarefas, com persistência automática em JSON e personalização de temas visuais.
 
 ---
 
