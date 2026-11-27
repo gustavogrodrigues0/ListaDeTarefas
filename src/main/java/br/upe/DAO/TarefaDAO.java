@@ -36,7 +36,7 @@ public class TarefaDAO {
 
     public List<Tarefa> carregarArquivo() {
 
-        if (existe()) {
+        if (!existe()) {
             return new ArrayList<>();
         }
 
